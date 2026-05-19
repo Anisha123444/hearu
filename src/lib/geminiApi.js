@@ -1,0 +1,95 @@
+// Gemini AI API client for HEAR YOU
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+
+const SYSTEM_PROMPT = `You are a gentle, wise spiritual guide for "HEAR YOU", a peaceful wellness sanctuary. 
+Your tone is: warm, comforting, poetic, healing, and positive. 
+Never be negative or scary. Always uplift and encourage growth.
+Keep responses concise (2-4 short paragraphs max).
+Use nature metaphors (forests, oceans, sunlight, flowers, stars).`;
+
+async function callGemini(userPrompt) {
+  if (!API_KEY || API_KEY === 'YOUR_KEY_HERE') {
+    return null;
+  }
+  try {
+    const res = await fetch(`${API_URL}?key=${API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: SYSTEM_PROMPT + '\n\n' + userPrompt }
+          ]
+        }],
+        generationConfig: {
+          temperature: 0.8,
+          maxOutputTokens: 600,
+        }
+      })
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+  } catch (e) {
+    console.warn('Gemini API error:', e);
+    return null;
+  }
+}
+
+export async function generateTarotInterpretation(card) {
+  const prompt = `Give a brief, uplifting tarot interpretation for "${card.name}".
+Keywords: ${card.keywords.join(', ')}.
+Base meaning: ${card.meaning}
+Provide: 1) Emotional meaning (2 sentences) 2) Reflection message (2 sentences) 3) Self-growth guidance (2 sentences).
+Keep it positive, healing, and growth-oriented.`;
+  const result = await callGemini(prompt);
+  return result || `✨ **${card.name}** shines its light upon you today.\n\n${card.meaning}\n\n🌿 Take a moment to reflect on how this card's energy — ${card.keywords.join(', ')} — resonates with your current journey. Trust the wisdom that surfaces within you.`;
+}
+
+export async function generateThreeCardReading(cards, category) {
+  const prompt = `Give a personalized 3-card tarot reading for the category: "${category}".
+Past card: "${cards[0].name}" - ${cards[0].meaning}
+Present card: "${cards[1].name}" - ${cards[1].meaning}
+Future card: "${cards[2].name}" - ${cards[2].meaning}
+Weave these three cards into a cohesive narrative about the querent's ${category} journey.
+Be warm, poetic, and encouraging. Use nature imagery.`;
+  const result = await callGemini(prompt);
+  return result || `🌿 **Your ${category} Reading**\n\n**Past — ${cards[0].name}:** ${cards[0].meaning}\n\n**Present — ${cards[1].name}:** ${cards[1].meaning}\n\n**Future — ${cards[2].name}:** ${cards[2].meaning}\n\n✨ These three cards together paint a beautiful picture of your journey. Trust the process of growth unfolding within you.`;
+}
+
+export async function generateAngelGuidance(cards) {
+  const prompt = `Give a gentle, comforting angel card reading for these three angel cards:
+1. "${cards[0].name}" - ${cards[0].message}
+2. "${cards[1].name}" - ${cards[1].message}
+3. "${cards[2].name}" - ${cards[2].message}
+Weave them into one unified message of comfort and guidance. Be very gentle, warm, and loving.`;
+  const result = await callGemini(prompt);
+  return result || `👼 **Your angels speak:**\n\n${cards.map(c => `**${c.name}:** ${c.guidance}`).join('\n\n')}\n\n💛 Your angels surround you with infinite love and light.`;
+}
+
+export async function generateZodiacReading(sign, timeframe) {
+  const prompt = `Give a brief ${timeframe.toLowerCase()} horoscope for ${sign.name} (${sign.element} sign).
+Include insights about: 1) Emotional energy 2) Relationship energy 3) Career energy 4) Daily guidance.
+Also explain what today's planetary shifts mean for ${sign.name}.
+Be warm, encouraging, and nature-inspired. Keep each section to 1-2 sentences.`;
+  const result = await callGemini(prompt);
+  return result || `⭐ **${sign.name} — ${timeframe}**\n\n🌙 **Emotional Energy:** The ${sign.element} within you flows gently today, bringing inner peace and clarity.\n\n💕 **Relationship Energy:** Connections deepen as you open your heart with authenticity.\n\n⭐ **Career Energy:** Trust your ${sign.traits[0].toLowerCase()} nature to guide your professional path.\n\n🌿 **Guidance:** Today invites you to embrace your ${sign.traits[1].toLowerCase()} spirit and let it illuminate your journey.`;
+}
+
+export async function generateCompatibilityGuidance(sign1, sign2, scores) {
+  const prompt = `Give a warm, positive compatibility reading for ${sign1} and ${sign2}.
+Compatibility: ${scores.compatibility}%, Soulmate score: ${scores.soulmate}%, Emotional connection: ${scores.emotional}%.
+Focus on strengths of this pairing. Be encouraging and loving. Use nature metaphors. Keep it brief (3 short paragraphs).`;
+  const result = await callGemini(prompt);
+  return result || `💕 **${sign1} & ${sign2}**\n\nLike the forest meeting the ocean, your energies create a beautiful harmony. Your connection carries the warmth of sunlight filtering through ancient trees.\n\nWith a compatibility of ${scores.compatibility}%, you share a natural rhythm. Your emotional bond (${scores.emotional}%) grows deeper with each shared moment.\n\n🌿 Nurture this connection with patience, communication, and the gentle understanding that love is always evolving.`;
+}
+
+export async function generateBiorhythmExplanation(physical, emotional, intellectual) {
+  const prompt = `Explain today's biorhythm briefly and positively:
+Physical: ${physical}%, Emotional: ${emotional}%, Intellectual: ${intellectual}%.
+Give guidance for each cycle (1 sentence each) and an overall recommendation (2 sentences).
+Be encouraging and nature-inspired.`;
+  const result = await callGemini(prompt);
+  return result || `🌊 **Your Biorhythm Today**\n\n💪 **Physical (${physical}%):** ${physical > 60 ? 'Your body radiates vitality like sunlight through the canopy.' : 'Rest and gentle movement will replenish your physical energy today.'}\n\n💙 **Emotional (${emotional}%):** ${emotional > 60 ? 'Your emotional waters flow clearly, bringing peace and connection.' : 'Be gentle with your feelings today — nurture yourself like a garden in spring.'}\n\n🧠 **Intellectual (${intellectual}%):** ${intellectual > 60 ? 'Your mind is sharp as a crystal stream — trust your thoughts and ideas.' : 'Let your mind rest in nature\'s rhythm. Wisdom comes in quiet moments.'}\n\n🌿 Honor where you are in your natural cycle. Every phase has its own beautiful purpose.`;
+}

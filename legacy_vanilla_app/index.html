@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HEAR YOU">
+    <title>HEAR YOU | Journey to you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Outfit:wght@300;400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div id="forest-background"></div>
+    <div id="particles-container"></div>
+    <div id="petals-container"></div>
+    <div id="stars-container"></div>
+    <div class="background-blur"></div>
+
+    <!-- Login Modal -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content glassmorphism glowing-border floral-corner">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Enter Your Sanctuary</h2>
+            
+            <div id="step-1-login">
+                <input type="text" id="auth-username" class="glass-input" placeholder="Your Name" style="margin-bottom: 15px;">
+                <input type="tel" id="auth-mobile" class="glass-input" placeholder="Mobile Number" style="margin-bottom: 15px;">
+                <button class="magical-btn" onclick="enterSanctuary()">Enter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glassmorphism">
+        <div class="logo">HEAR YOU</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#tarot">Tarot</a></li>
+            <li><a href="#zodiac">Zodiac</a></li>
+            <li><a href="#breathing">Breathe</a></li>
+            <li><a href="#growth">Self Growth</a></li>
+            <li><a href="journal.html" class="highlight-link">My Journal</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. HERO SECTION & MINDFUL THOUGHT -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content glassmorphism fade-in floral-corner">
+            <h2 class="greeting-text" id="greeting">Welcome</h2>
+            <h1>HEAR YOU</h1>
+            <p class="subtitle">A place to hear your inner self, accept yourself, heal yourself, and become a better
+                version of yourself.</p>
+
+            <div class="mindful-thought-container glowing-border">
+                <p class="mindful-thought floating" id="daily-thought">"The universe blooms when you choose yourself."
+                </p>
+                <p class="thought-author" id="thought-author">- Inner Wisdom</p>
+                <button class="icon-btn" onclick="saveFavoriteThought()" title="Save to Favorites">❤️</button>
+            </div>
+
+            <div style="margin-top:2rem; display:flex; gap:15px; justify-content:center;">
+                <button class="magical-btn"
+                    onclick="document.getElementById('tarot').scrollIntoView({behavior: 'smooth'})">Seek Guidance
+                    ✨</button>
+                <button class="magical-btn secondary" onclick="window.location.href='journal.html'">Open Journal
+                    📖</button>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 3. MASSIVE TAROT UPGRADE -->
+    <section id="tarot" class="section-container">
+        <h2 class="section-title">Mystical Tarot Reading</h2>
+        <div class="tarot-layout">
+            <div class="tarot-controls-top">
+                <select id="tarot-style" class="glass-input">
+                    <option value="daily">Daily One Card Pull</option>
+                    <option value="three">Three Card Reading</option>
+                    <option value="love">Love Reading</option>
+                    <option value="career">Career Reading</option>
+                    <option value="healing">Healing Reading</option>
+                    <option value="energy">Energy Reading</option>
+                    <option value="growth">Self Growth Reading</option>
+                </select>
+                <button class="magical-btn" onclick="performTarotReading()">Draw Cards ✨</button>
+            </div>
+
+            <div id="tarot-cards-area" class="tarot-container">
+                <!-- Cards will be injected here -->
+                <div class="placeholder-text">Select a reading type and draw cards to seek the universe's guidance.
+                </div>
+            </div>
+
+            <div id="tarot-reading-output" class="reading-output glassmorphism hidden">
+                <div id="reading-content"></div>
+                <button class="magical-btn small-btn" onclick="saveReadingToDB('Tarot')" style="margin-top: 15px;">Save
+                    to Journal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ZODIAC SECTION MASSIVE UPGRADE -->
+    <section id="zodiac" class="section-container">
+        <h2 class="section-title">Celestial Astrology</h2>
+        <div class="zodiac-grid">
+            <div class="zodiac-selector glassmorphism glowing-border">
+                <h3>Choose Your Sign</h3>
+                <div class="zodiac-icons">
+                    <button class="z-icon" onclick="selectZodiac('Aries')">♈<br>Aries</button>
+                    <button class="z-icon" onclick="selectZodiac('Taurus')">♉<br>Taurus</button>
+                    <button class="z-icon" onclick="selectZodiac('Gemini')">♊<br>Gemini</button>
+                    <button class="z-icon" onclick="selectZodiac('Cancer')">♋<br>Cancer</button>
+                    <button class="z-icon" onclick="selectZodiac('Leo')">♌<br>Leo</button>
+                    <button class="z-icon" onclick="selectZodiac('Virgo')">♍<br>Virgo</button>
+                    <button class="z-icon" onclick="selectZodiac('Libra')">♎<br>Libra</button>
+                    <button class="z-icon" onclick="selectZodiac('Scorpio')">♏<br>Scorpio</button>
+                    <button class="z-icon" onclick="selectZodiac('Sagittarius')">♐<br>Sagittarius</button>
+                    <button class="z-icon" onclick="selectZodiac('Capricorn')">♑<br>Capricorn</button>
+                    <button class="z-icon" onclick="selectZodiac('Aquarius')">♒<br>Aquarius</button>
+                    <button class="z-icon" onclick="selectZodiac('Pisces')">♓<br>Pisces</button>
+                </div>
+            </div>
+
+            <div class="zodiac-display glassmorphism glowing-border hidden" id="zodiac-details">
+                <div class="zodiac-tabs">
+                    <span class="zodiac-tab" onclick="setZodiacTab('Yesterday')">Yesterday</span>
+                    <span class="zodiac-tab active" onclick="setZodiacTab('Today')">Today</span>
+                    <span class="zodiac-tab" onclick="setZodiacTab('Tomorrow')">Tomorrow</span>
+                </div>
+                <div class="constellation-area" id="constellation-area">
+                    <h1 id="active-zodiac-name">Aries</h1>
+                    <div id="constellation-animation" class="constellation-box"></div>
+                </div>
+                <button class="magical-btn small-btn" onclick="generateHoroscope()">Read the Stars</button>
+                <div id="horoscope-output" class="reading-output hidden">
+                    <!-- Horoscope injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BREATHING SECTION MASSIVE UPGRADE -->
+    <section id="breathing" class="section-container breathing-section">
+        <h2 class="section-title">Zen Forest Breathing</h2>
+        <div class="breathing-card glassmorphism glowing-border">
+            <div id="breathing-visuals" class="forest-animation-box">
+                <!-- CSS animated forest, leaves, sunlight -->
+                <div class="sunlight"></div>
+                <div class="leaves-layer"></div>
+                <div class="breathing-orb" id="breathing-orb"></div>
+            </div>
+            <div class="breathing-controls">
+                <h3 id="breathing-instruction">Ready to find peace?</h3>
+                <p id="breathing-timer">2:00</p>
+                <button class="magical-btn" id="start-breath-btn" onclick="startBreathingJourney()">Start 2-Min
+                    Journey</button>
+            </div>
+            <div class="streak-tracker">
+                <p>Current Streak: <span id="breath-streak">0</span> Days 🌿</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SELF GROWTH SECTION -->
+    <section id="growth" class="section-container">
+        <h2 class="section-title">Healing & Self Growth</h2>
+
+        <div class="growth-grid">
+            <div class="growth-item glassmorphism glowing-border">
+                <h3>Daily Affirmation</h3>
+                <p id="daily-affirmation" style="font-size: 1.8rem; margin: 15px 0;">"I am worthy of
+                    soft, beautiful things."</p>
+                <button class="magical-btn small-btn" onclick="newAffirmation()">Draw Another</button>
+            </div>
+
+            <div class="growth-item glassmorphism glowing-border">
+                <h3>Daily Healing Mission</h3>
+                <p id="daily-mission" style="font-size: 1.1rem; margin: 15px 0;">"Drink a glass of water and take a
+                    mindful pause."</p>
+                <button class="magical-btn small-btn" id="complete-mission-btn" onclick="completeMission()">Mark
+                    Complete ✨</button>
+            </div>
+
+            <div class="growth-item glassmorphism glowing-border">
+                <h3>Gratitude Note</h3>
+                <p style="margin-bottom: 15px;">What are you thankful for today?</p>
+                <input type="text" id="gratitude-input" class="glass-input" placeholder="e.g., A warm cup of tea"
+                    style="margin-bottom: 10px;">
+                <button class="magical-btn small-btn" onclick="saveGratitude()">Save Gratitude</button>
+                <p id="gratitude-response"
+                    style="margin-top:10px; font-size:1.3rem; color: var(--light-text);"></p>
+            </div>
+
+            <div class="growth-item glassmorphism glowing-border">
+                <h3>Mood Tracker</h3>
+                <p>How is your heart feeling today?</p>
+                <div class="mood-emojis">
+                    <span onclick="saveMood('Sad')">😢</span>
+                    <span onclick="saveMood('Neutral')">😐</span>
+                    <span onclick="saveMood('Peaceful')">😌</span>
+                    <span onclick="saveMood('Magical')">✨</span>
+                    <span onclick="saveMood('Loved')">💖</span>
+                </div>
+                <p id="mood-response" style="margin-top:15px; font-size:1.5rem;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <h2 class="logo">HEAR YOU</h2>
+            <p class="inspirational-text">"Take care of your magic."</p>
+            <p class="copyright">&copy; 2026 HEAR YOU. Hidden inside an enchanted celestial forest.</p>
+        </div>
+    </footer>
+
+    <!-- Main JS -->
+    <!-- Main JS -->
+    <script src="main.js"></script>
+</body>
+
+</html>
