@@ -9,10 +9,21 @@ const DailyTarotSection = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Seed by today's date so same card each day
-    const today = new Date();
-    const seed = today.getFullYear() * 10000 + (today.getMonth()+1) * 100 + today.getDate();
-    const idx = seed % allCards.length;
+    // Generate a personal daily card for the user, stored in localStorage
+    const todayStr = new Date().toDateString();
+    let savedDaily = null;
+    try {
+      savedDaily = JSON.parse(localStorage.getItem('hy_daily_tarot'));
+    } catch (e) {}
+
+    let idx;
+    if (savedDaily && savedDaily.date === todayStr) {
+      idx = savedDaily.index;
+    } else {
+      idx = Math.floor(Math.random() * allCards.length);
+      localStorage.setItem('hy_daily_tarot', JSON.stringify({ date: todayStr, index: idx }));
+    }
+    
     setCard(allCards[idx]);
   }, []);
 
