@@ -8,6 +8,9 @@ const cards = [
   { id:'zodiac', icon:'⭐', title:'Zodiac & Planets', desc:'Planetary shifts & horoscope' },
   { id:'compatibility', icon:'💕', title:'Compatibility', desc:'Soulmate & love connection' },
   { id:'biorhythm', icon:'🌊', title:'Biorhythm', desc:'Physical, emotional & mental cycles' },
+  { id:'crystal-ball', icon:'🔮', title:'Crystal Ball', desc:'Magical forest & ocean guidance' },
+  { id:'affirmations', icon:'🌸', title:'Daily Affirmations', desc:'Positive self-growth thoughts' },
+  { id:'fortune-cookie', icon:'🥠', title:'Fortune Cookie', desc:'Crack open a whimsical fortune' },
 ];
 
 const DashboardSection = () => {

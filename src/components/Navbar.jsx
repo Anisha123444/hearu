@@ -9,6 +9,9 @@ const sections = [
   { id:'zodiac', label:'Zodiac', icon:'⭐' },
   { id:'compatibility', label:'Love', icon:'💕' },
   { id:'biorhythm', label:'Bio', icon:'🌊' },
+  { id:'crystal-ball', label:'Crystal', icon:'🔮' },
+  { id:'affirmations', label:'Affirm', icon:'🌸' },
+  { id:'fortune-cookie', label:'Cookie', icon:'🥠' },
 ];
 
 const Navbar = () => {
@@ -50,7 +53,7 @@ const Navbar = () => {
         </ul>
       </nav>
       <div className="mobile-nav glass">
-        {sections.filter((_,i) => [0,2,3,5,7].includes(i)).map(s => (
+        {sections.filter((_,i) => [0,2,5,8,10].includes(i)).map(s => (
           <a key={s.id} className={active === s.id ? 'active' : ''} onClick={() => scrollTo(s.id)}>
             {s.icon}
           </a>

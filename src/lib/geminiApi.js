@@ -93,3 +93,55 @@ Be encouraging and nature-inspired.`;
   const result = await callGemini(prompt);
   return result || `🌊 **Your Biorhythm Today**\n\n💪 **Physical (${physical}%):** ${physical > 60 ? 'Your body radiates vitality like sunlight through the canopy.' : 'Rest and gentle movement will replenish your physical energy today.'}\n\n💙 **Emotional (${emotional}%):** ${emotional > 60 ? 'Your emotional waters flow clearly, bringing peace and connection.' : 'Be gentle with your feelings today — nurture yourself like a garden in spring.'}\n\n🧠 **Intellectual (${intellectual}%):** ${intellectual > 60 ? 'Your mind is sharp as a crystal stream — trust your thoughts and ideas.' : 'Let your mind rest in nature\'s rhythm. Wisdom comes in quiet moments.'}\n\n🌿 Honor where you are in your natural cycle. Every phase has its own beautiful purpose.`;
 }
+
+export async function generateCrystalBallGuidance(mood, zodiac, activity, category) {
+  const prompt = `Give a personalized crystal ball reading for someone who is:
+- Zodiac Sign: ${zodiac || 'Unknown'}
+- Feeling/Mood: ${mood || 'Reflective'}
+- Last Activity: ${activity || 'Breathing Journey'}
+- Desired Guidance: ${category || 'emotional guidance'}
+
+Theme: Forest + sunlight + ocean healing energy.
+Tone: comforting, poetic, emotionally warm, magical.
+Length: 2-3 short, soothing paragraphs. Use rich forest, sunlight, and ocean metaphors.`;
+
+  const result = await callGemini(prompt);
+  
+  const fallbacks = {
+    'emotional guidance': 'Trust where your heart is leading you. Like the sunlight filtering through ancient redwood leaves, clarity does not rush; it settles softly upon the forest floor in its own perfect timing. Listen to the ocean waves whispering within you.',
+    'self-love messages': 'You are allowed to rest and still be growing. Just like the forest floor that nurtures hidden seeds in the quiet dark, your value is not in constant blooming. You are beautiful in your quietness, in your wildness, and in your breathing.',
+    'healing advice': 'Growth is not rushing. Growth is becoming. The ocean does not apologize for its tides, nor does the sunlight demand the forest bloom instantly. Let the healing waters of self-compassion wash over your edges today.',
+    'motivation': 'Something beautiful is slowly unfolding for you. Keep your roots deep in the rich earth and your leaves lifted toward the warm forest light. Even the quietest paths lead to magnificent vistas when walked with a patient heart.',
+    'reflection prompts': 'Take a gentle breath. What is the quiet voice of your inner ocean trying to tell you under the warm rays of the sun? Reflect on one small aspect of your journey that has brought you peace, and carry it with you.'
+  };
+
+  const defaultFallback = fallbacks[category] || 'Something beautiful is slowly unfolding for you. Trust where your heart is leading you. Growth is not rushing; it is becoming. Rest, breathe, and let the sunlight illuminate your path.';
+  
+  return result || `🔮 **Crystal Ball Guidance — ${category}**\n\n${defaultFallback}`;
+}
+
+export async function generateFortuneCookie(category, mood, zodiac) {
+  const prompt = `Generate a personalized, warm fortune cookie message.
+- Category: ${category || 'general'}
+- Mood: ${mood || 'mindful'}
+- Zodiac: ${zodiac || 'Unknown'}
+
+Tone: whimsical, magical, poetic, comforting, hopeful.
+Length: 1-2 short, beautiful sentences. Keep it very punchy like a fortune cookie slip, but deeply comforting and magical. Include a small nature metaphor.`;
+
+  const result = await callGemini(prompt);
+  
+  const fallbacks = {
+    'love': 'Your gentle heart is your greatest strength; a warm wave of connection will wash ashore when you least expect it.',
+    'healing': 'Today carries quiet magic. Let your worries dissolve like mist rising off the morning ocean under a golden sun.',
+    'confidence': 'You are closer to your growth than you realize. Stand tall like a pine tree catching the first rays of sunlight.',
+    'motivation': 'Trust your timing. A new opportunity may arrive when you least expect it, carried on a gentle forest breeze.',
+    'self-growth': 'Trust the seeds you have planted in quiet moments; they are slowly reaching for the sunlight.',
+    'emotional guidance': 'Your path is illuminated by the stars and warmed by the earth. Rest your heart and let your inner ocean be still.'
+  };
+
+  const defaultFallback = fallbacks[category] || 'Today carries quiet magic. Trust your timing and let your heart expand like the morning tide.';
+  
+  return result || defaultFallback;
+}
+

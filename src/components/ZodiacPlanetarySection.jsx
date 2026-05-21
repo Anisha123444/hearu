@@ -1,15 +1,25 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { zodiacSigns, planets, timeframes } from '../data/zodiacData';
 import { generateZodiacReading } from '../lib/geminiApi';
 
-const ZodiacPlanetarySection = () => {
-  const [selected, setSelected] = useState(null);
+const ZodiacPlanetarySection = ({ globalZodiac, setGlobalZodiac }) => {
+  const [selected, setSelected] = useState(globalZodiac);
   const [tab, setTab] = useState('Today');
   const [reading, setReading] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Sync state if global changes
+  useEffect(() => {
+    if (globalZodiac && (!selected || globalZodiac.id !== selected.id)) {
+      setSelected(globalZodiac);
+    }
+  }, [globalZodiac]);
+
   const selectSign = async (sign) => {
     setSelected(sign);
+    if (setGlobalZodiac) {
+      setGlobalZodiac(sign);
+    }
     setReading('');
     setLoading(true);
     try {
