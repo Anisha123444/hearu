@@ -1,22 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { allCards } from '../data/tarotData';
 import { generateTarotInterpretation } from '../lib/geminiApi';
 
 const DailyTarotSection = () => {
   const [flipped, setFlipped] = useState(false);
-  const [card, setCard] = useState(null);
+  const [card, setCard] = useState(() => {
+    const randomIndex = Math.floor(Math.random() * allCards.length);
+    return allCards[randomIndex];
+  });
   const [interpretation, setInterpretation] = useState('');
   const [loading, setLoading] = useState(false);
-
-  // Initial card on page load
-  useEffect(() => {
-    getRandomCard();
-  }, []);
-
-  const getRandomCard = () => {
-    const randomIndex = Math.floor(Math.random() * allCards.length);
-    setCard(allCards[randomIndex]);
-  };
 
   const handleFlip = async () => {
     setLoading(true);

@@ -1,22 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { zodiacSigns, planets, timeframes } from '../data/zodiacData';
 import { generateZodiacReading } from '../lib/geminiApi';
 
 const ZodiacPlanetarySection = ({ globalZodiac, setGlobalZodiac }) => {
-  const [selected, setSelected] = useState(globalZodiac);
   const [tab, setTab] = useState('Today');
   const [reading, setReading] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Sync state if global changes
-  useEffect(() => {
-    if (globalZodiac && (!selected || globalZodiac.id !== selected.id)) {
-      setSelected(globalZodiac);
-    }
-  }, [globalZodiac]);
-
   const selectSign = async (sign) => {
-    setSelected(sign);
     if (setGlobalZodiac) {
       setGlobalZodiac(sign);
     }
@@ -33,14 +24,14 @@ const ZodiacPlanetarySection = ({ globalZodiac, setGlobalZodiac }) => {
 
   const changeTab = async (t) => {
     setTab(t);
-    if (selected) {
+    if (globalZodiac) {
       setLoading(true);
       setReading('');
       try {
-        const result = await generateZodiacReading(selected, t);
+        const result = await generateZodiacReading(globalZodiac, t);
         setReading(result);
       } catch {
-        setReading(`⭐ ${selected.name} — ${t}\n\nThe cosmic energies shift gently, guiding your ${selected.element} spirit toward growth and harmony.`);
+        setReading(`⭐ ${globalZodiac.name} — ${t}\n\nThe cosmic energies shift gently, guiding your ${globalZodiac.element} spirit toward growth and harmony.`);
       }
       setLoading(false);
     }
@@ -54,7 +45,7 @@ const ZodiacPlanetarySection = ({ globalZodiac, setGlobalZodiac }) => {
 
       <div className="zodiac-grid">
         {zodiacSigns.map(z => (
-          <button key={z.id} className={`zodiac-btn ${selected?.id === z.id ? 'active' : ''}`}
+          <button key={z.id} className={`zodiac-btn ${globalZodiac?.id === z.id ? 'active' : ''}`}
             onClick={() => selectSign(z)}>
             <span className="z-icon">{z.icon}</span>
             <span className="z-name">{z.name}</span>
@@ -62,7 +53,7 @@ const ZodiacPlanetarySection = ({ globalZodiac, setGlobalZodiac }) => {
         ))}
       </div>
 
-      {selected && (
+      {globalZodiac && (
         <>
           <div className="time-tabs">
             {timeframes.map(t => (

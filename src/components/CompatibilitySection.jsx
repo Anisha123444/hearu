@@ -1,7 +1,26 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { zodiacSigns } from '../data/zodiacData';
 import { calculateCompatibility, getZodiacFromDate, getSignHash } from '../lib/logic';
 import { generateCompatibilityGuidance } from '../lib/geminiApi';
+
+const CircleProgress = ({ value, label, color }) => {
+  const r = 42; const c = 2 * Math.PI * r;
+  const offset = c - (value / 100) * c;
+  return (
+    <div className="compat-stat glass">
+      <div className="progress-ring">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+          <circle className="bg" cx="50" cy="50" r={r} />
+          <circle className="fg" cx="50" cy="50" r={r}
+            strokeDasharray={c} strokeDashoffset={offset}
+            style={{ stroke: color }} />
+        </svg>
+        <div className="pct">{value}%</div>
+      </div>
+      <div className="stat-label">{label}</div>
+    </div>
+  );
+};
 
 const CompatibilitySection = () => {
   const [mode, setMode] = useState('zodiac'); // 'zodiac' or 'date'
@@ -41,25 +60,6 @@ const CompatibilitySection = () => {
       setGuidance(`💕 ${s1} & ${s2} share a beautiful cosmic connection. With a compatibility of ${compat}%, your energies complement each other in wonderful ways. Nurture this bond with patience and open hearts.`);
     }
     setLoading(false);
-  };
-
-  const CircleProgress = ({ value, label, color }) => {
-    const r = 42; const c = 2 * Math.PI * r;
-    const offset = c - (value / 100) * c;
-    return (
-      <div className="compat-stat glass">
-        <div className="progress-ring">
-          <svg width="100" height="100" viewBox="0 0 100 100">
-            <circle className="bg" cx="50" cy="50" r={r} />
-            <circle className="fg" cx="50" cy="50" r={r}
-              strokeDasharray={c} strokeDashoffset={offset}
-              style={{ stroke: color }} />
-          </svg>
-          <div className="pct">{value}%</div>
-        </div>
-        <div className="stat-label">{label}</div>
-      </div>
-    );
   };
 
   return (

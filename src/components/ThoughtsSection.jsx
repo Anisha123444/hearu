@@ -40,7 +40,7 @@ const ThoughtsSection = () => {
     const q = quotes[idx];
     const text = `"${q.text}" — ${q.author}\n\nFrom HEAR YOU 🌿`;
     if (navigator.share) {
-      try { await navigator.share({ text }); } catch {}
+      try { await navigator.share({ text }); } catch { /* share API canceled or failed */ }
     } else {
       await navigator.clipboard.writeText(text);
       alert('Quote copied to clipboard! 🌿');

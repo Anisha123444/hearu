@@ -21,7 +21,7 @@ export const calculateLifePath = (year, month, day) => {
 };
 
 export const getRandomTarotSeed = (maxCards, salt) => {
-  const x = Math.sin(salt++) * 10000;
+  const x = Math.sin(salt) * 10000;
   return Math.floor((x - Math.floor(x)) * maxCards);
 };
 

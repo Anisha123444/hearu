@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { generateCrystalBallGuidance } from '../lib/geminiApi';
 import { zodiacSigns } from '../data/zodiacData';
 
@@ -20,7 +20,6 @@ const categories = [
 
 const CrystalBallSection = ({ globalZodiac, setGlobalZodiac }) => {
   const [mood, setMood] = useState('Reflective');
-  const [zodiac, setZodiac] = useState(globalZodiac?.name || 'Pisces');
   const [category, setCategory] = useState('emotional guidance');
   
   const [isGlowing, setIsGlowing] = useState(false);
@@ -28,13 +27,6 @@ const CrystalBallSection = ({ globalZodiac, setGlobalZodiac }) => {
   const [loading, setLoading] = useState(false);
   const [butterflies, setButterflies] = useState([]);
   const [sparkles, setSparkles] = useState([]);
-
-  // Sync with global zodiac if it changes
-  useEffect(() => {
-    if (globalZodiac?.name) {
-      setZodiac(globalZodiac.name);
-    }
-  }, [globalZodiac]);
 
   const handleTouchBall = async () => {
     if (loading || isGlowing) return;
@@ -60,7 +52,8 @@ const CrystalBallSection = ({ globalZodiac, setGlobalZodiac }) => {
 
     // Call Gemini API
     try {
-      const result = await generateCrystalBallGuidance(mood, zodiac, 'Mindful Breathing', category);
+      const currentZodiacName = globalZodiac?.name || 'Pisces';
+      const result = await generateCrystalBallGuidance(mood, currentZodiacName, 'Mindful Breathing', category);
       
       // 3. Butterflies emerge when the reading is ready
       setTimeout(() => {
@@ -120,9 +113,8 @@ const CrystalBallSection = ({ globalZodiac, setGlobalZodiac }) => {
             <label>Select your Zodiac sign</label>
             <select 
               className="glass-input" 
-              value={zodiac} 
+              value={globalZodiac?.name || 'Pisces'} 
               onChange={(e) => {
-                setZodiac(e.target.value);
                 const found = zodiacSigns.find(z => z.name === e.target.value);
                 if (found && setGlobalZodiac) setGlobalZodiac(found);
               }}

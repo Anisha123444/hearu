@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const masterAffirmations = [
   "I deserve peace without needing to earn it.",
@@ -19,19 +19,20 @@ const masterAffirmations = [
 ];
 
 const AffirmationsSection = () => {
-  const [currentAffirmations, setCurrentAffirmations] = useState([]);
-  const [saved, setSaved] = useState([]);
+  const [currentAffirmations, setCurrentAffirmations] = useState(() => {
+    const shuffled = [...masterAffirmations].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, 3);
+  });
+  const [saved, setSaved] = useState(() => {
+    try {
+      const storedSaved = localStorage.getItem('hear_you_saved_affirmations');
+      return storedSaved ? JSON.parse(storedSaved) : [];
+    } catch {
+      return [];
+    }
+  });
   const [toast, setToast] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
-
-  // Initialize and select 3 affirmations
-  useEffect(() => {
-    shuffleAffirmations();
-    const storedSaved = localStorage.getItem('hear_you_saved_affirmations');
-    if (storedSaved) {
-      setSaved(JSON.parse(storedSaved));
-    }
-  }, []);
 
   const shuffleAffirmations = () => {
     setIsRefreshing(true);
